@@ -3,398 +3,163 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Xatspace Design</title>
+<title>Xatspace Glass</title>
 <style>
-:root{
-  --main-pink:#FFD6E7;
-  --soft-blue:#E0F7FA;
-  --text-color:#555;
-  --muted:#888;
-  --white:rgba(255,255,255,.88);
-}
+:root{--purple:#5b3a73;--deep:#291238;--mid:#784192;--pink:#d9a6ef;--glass:rgba(255,255,255,.12);--line:rgba(243,210,255,.38)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;min-height:100vh;padding:28px 16px 40px;
-  font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
-  background-image:linear-gradient(135deg,rgba(255,214,231,.22),rgba(224,247,250,.28)),url('https://i.imgur.com/eSdvumd.gif');
-  background-size:cover;background-position:center;background-attachment:fixed;
-  background-repeat:no-repeat;overflow-x:hidden;cursor:none;
-  user-select:none;-webkit-user-select:none;-moz-user-select:none;-ms-user-select:none;
-  color:var(--text-color);
-}
-button,a,input{font:inherit}
-#security-alert{
-  position:fixed;bottom:-55px;left:50%;transform:translateX(-50%);
-  background:var(--main-pink);color:#555;padding:11px 25px;
-  border-radius:18px 18px 0 0;font-weight:700;font-size:.8rem;
-  z-index:10000;transition:bottom .35s ease;box-shadow:0 -3px 16px #00000018;
-  border:1px solid white;border-bottom:0;pointer-events:none;white-space:nowrap
-}
-#security-alert.show{bottom:0}
-.cursor-dot{
-  width:11px;height:11px;background:var(--main-pink);position:fixed;
-  border-radius:50%;pointer-events:none;z-index:9999;box-shadow:0 0 12px white;
-  transform:translate(-50%,-50%)
-}
-.star-particle{position:fixed;pointer-events:none;font-size:14px;z-index:9998;animation:fadeOut 1s linear forwards}
-@keyframes fadeOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(20px) scale(.5)}}
-
-/* TELA DE ENTRADA */
-#splash-screen{
-  position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
-  background:linear-gradient(145deg,#fff 0%,#fff7fb 48%,#f1fcfd 100%);
-  transition:opacity .65s ease,visibility .65s ease;overflow:hidden
-}
-#splash-screen::before,#splash-screen::after{
-  content:"";position:absolute;width:260px;height:260px;border-radius:50%;
-  filter:blur(2px);opacity:.55;pointer-events:none
-}
-#splash-screen::before{background:var(--main-pink);top:-115px;left:-95px}
-#splash-screen::after{background:var(--soft-blue);right:-110px;bottom:-120px}
-.splash-orbit{
-  position:absolute;width:310px;height:310px;border:1px solid #f5c7dc;
-  border-radius:50%;opacity:.65;animation:orbit 18s linear infinite
-}
-.splash-orbit:before,.splash-orbit:after{
-  content:"";position:absolute;width:9px;height:9px;border-radius:50%;background:#f5bfd7;
-  box-shadow:0 0 15px #f5bfd7
-}
-.splash-orbit:before{top:35px;left:45px}
-.splash-orbit:after{right:22px;bottom:70px;background:#bdebf0;box-shadow:0 0 15px #bdebf0}
-@keyframes orbit{to{transform:rotate(360deg)}}
-.splash-content{position:relative;z-index:2;text-align:center}
-.splash-mark{
-  width:78px;height:78px;margin:0 auto 25px;border-radius:28px;
-  display:grid;place-items:center;background:linear-gradient(135deg,var(--main-pink),var(--soft-blue));
-  color:white;font-size:30px;box-shadow:0 12px 35px #e9c8d955;
-  transform:rotate(-8deg)
-}
-#enter-btn{
-  border:1px solid #fff;background:linear-gradient(110deg,#f8c8dc,#c9edf0);
-  color:#fff;letter-spacing:3px;font-size:.83rem;font-weight:700;
-  padding:14px 42px;border-radius:30px;cursor:pointer;
-  box-shadow:0 8px 25px #e9c8d966;transition:transform .25s,box-shadow .25s
-}
-#enter-btn:hover{transform:translateY(-3px);box-shadow:0 12px 30px #e9c8d988}
-
-/* PÁGINA */
-.page-shell{max-width:940px;margin:20px auto;position:relative;z-index:2}
-.topline{display:flex;align-items:center;justify-content:space-between;margin:0 8px 14px;color:white;text-shadow:0 1px 8px #7777;font-size:.75rem;letter-spacing:2px}
-.topline .tiny-dot{display:inline-block;width:7px;height:7px;background:var(--main-pink);border-radius:50%;margin-right:8px;box-shadow:0 0 9px white}
-.main-container{
-  background:rgba(255,255,255,.76);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
-  border:1px solid rgba(255,255,255,.95);border-radius:32px;padding:22px;
-  box-shadow:0 18px 60px #53636b25
-}
-.profile-header{
-  display:grid;grid-template-columns:155px 1fr;gap:25px;align-items:center;
-  padding:25px;border-radius:25px;
-  background:linear-gradient(115deg,rgba(255,214,231,.82),rgba(224,247,250,.9));
-  text-align:left;position:relative;overflow:hidden
-}
-.profile-header:after{content:"✧";position:absolute;right:25px;top:10px;font-size:75px;color:#fff8}
-.profile-pic-placeholder{position:relative;z-index:1}
-.profile-pic-placeholder img{
-  width:135px;height:135px;object-fit:cover;border-radius:28px;
-  border:5px solid white;box-shadow:0 8px 24px #00000018
-}
-.profile-info{position:relative;z-index:1}
-.profile-info h2{color:#555;margin:0 0 7px;font-size:1.8rem;font-weight:650}
-.profile-info p{color:#777;margin:0;font-size:.9rem}
-.country-flag{width:25px;border-radius:4px;vertical-align:middle;margin-left:7px}
-.profile-decoration{width:100px;height:65px;object-fit:contain;margin-top:8px;opacity:.9}
-.content-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;margin-top:18px}
-.left-column,.right-column{display:flex;flex-direction:column;gap:18px}
-.section-card{
-  background:var(--white);border:1px solid #fff;border-radius:24px;padding:19px;
-  box-shadow:0 7px 24px #53636b0c
-}
-.section-heading{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px}
-.section-heading h3{font-size:.88rem;letter-spacing:1px;margin:0;color:#666}
-.section-heading span{color:#dcaac2;font-size:1.15rem}
-.apps-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.app-icon{
-  min-height:145px;background:linear-gradient(145deg,#fff,#fff8fb);
-  border:1px solid #f8e6ee;border-radius:19px;text-decoration:none;color:var(--text-color);
-  transition:transform .25s,box-shadow .25s;cursor:pointer;display:flex;
-  align-items:center;justify-content:center;overflow:hidden;padding:10px
-}
-.app-icon:hover{transform:translateY(-4px);box-shadow:0 10px 22px #e8cbd855}
-.gif-widget{width:100%;height:125px;object-fit:cover;border-radius:13px}
-.sobre-mim-img{width:100%;height:125px;object-fit:contain;border-radius:13px}
-.time-date-widget{
-  grid-column:span 2;text-align:center;color:#555;font-weight:600;
-  padding:17px 10px;border-radius:18px;background:linear-gradient(100deg,#fff4f8,#f0fbfc)
-}
-#clock-display{font-size:1.45rem;letter-spacing:2px}
-#date-full{font-size:.76rem;color:#999;margin-top:4px}
-.music-player{
-  background:linear-gradient(145deg,#fff7fa,#f2fcfd);padding:18px;border-radius:22px;
-  border:1px solid white;text-align:center
-}
-.equalizer-cover{display:flex;justify-content:center;align-items:flex-end;gap:4px;height:24px;margin-bottom:12px}
-.eq-bar{width:4px;background:linear-gradient(var(--soft-blue),var(--main-pink));height:5px;border-radius:5px}
-.playing .eq-bar{animation:eq .8s infinite ease-in-out alternate}
-.playing .eq-bar:nth-child(2){animation-delay:.2s}.playing .eq-bar:nth-child(3){animation-delay:.4s}.playing .eq-bar:nth-child(4){animation-delay:.1s}
-@keyframes eq{from{height:5px}to{height:23px}}
-#track-title{font-weight:700;font-size:.86rem;min-height:22px}
-#track-artist{font-size:.75rem;color:#999}
-#volume-slider{accent-color:#eebbd1;width:115px;margin:12px 0}
-.controls{display:flex;justify-content:center;align-items:center;gap:24px;color:#777}
-.controls span{cursor:pointer;transition:transform .2s,color .2s}
-.controls span:hover{transform:scale(1.15);color:#d99fba}
-.footer-copyright{text-align:center;margin-top:20px;font-size:.68rem;color:#999;letter-spacing:1px}
-.modal-overlay{
-  position:fixed;inset:0;background:#34434a66;display:none;align-items:center;justify-content:center;
-  z-index:2000;backdrop-filter:blur(7px);padding:15px
-}
-.modal-active{display:flex}
-.modal-box{
-  background:linear-gradient(145deg,#fff,#fff8fb);padding:27px;border-radius:25px;
-  width:90%;max-width:430px;position:relative;text-align:center;
-  box-shadow:0 18px 55px #0002;border:1px solid white
-}
-.modal-close{position:absolute;top:13px;right:17px;cursor:pointer;font-size:1.1rem;color:#999}
-.modal-box h3{color:#666;margin:5px 0 18px;font-size:1rem}
-.modal-box p{color:#777;font-size:.9rem;line-height:1.7}
-.gallery-container{position:relative;width:100%;height:300px;overflow:hidden;border-radius:16px;background:#fff0f5}
-.gallery-img{width:100%;height:100%;object-fit:cover}
-.nav-btn{
-  position:absolute;top:50%;transform:translateY(-50%);background:#ffffffd9;
-  border:0;padding:10px 13px;cursor:pointer;border-radius:50%;color:#777
-}
-.prev-gallery{left:10px}.next-gallery{right:10px}
-@media(max-width:650px){
-  body{padding:14px 10px 30px;background-attachment:scroll}
-  .page-shell{margin:8px auto}
-  .main-container{padding:12px;border-radius:25px}
-  .profile-header{grid-template-columns:1fr;text-align:center;gap:12px;padding:20px}
-  .profile-pic-placeholder img{width:120px;height:120px}
-  .profile-info h2{font-size:1.55rem}
-  .profile-decoration{margin:8px auto 0}
-  .content-grid{grid-template-columns:1fr;gap:14px}
-  .apps-grid{gap:10px}
-  .app-icon{min-height:125px}
-  .gif-widget,.sobre-mim-img{height:105px}
-  .topline{font-size:.65rem}
-}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+html,body{margin:0;width:100%;height:100%;font-family:'Poppins','Segoe UI',sans-serif;background:var(--purple);overflow:hidden;color:#fff;user-select:none;-webkit-user-select:none}
+button{font:inherit}
+#intro{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#80509a 0%,#512e68 43%,#2b1538 100%);transition:opacity .9s ease,visibility .9s ease}
+#intro:before,#intro:after{content:"";position:absolute;width:min(72vw,620px);aspect-ratio:1;border:1px solid rgba(255,220,255,.2);border-radius:50%;box-shadow:0 0 55px rgba(221,170,255,.13),inset 0 0 55px rgba(221,170,255,.1);animation:introOrbit 22s linear infinite}
+#intro:after{width:min(48vw,410px);border-color:rgba(255,220,255,.32);animation-direction:reverse;animation-duration:30s}
+.intro-light{position:absolute;width:220px;height:220px;border-radius:50%;background:#d58bff;filter:blur(110px);opacity:.35}
+.intro-center{position:relative;z-index:2}
+.gold-btn{position:relative;padding:16px 56px;border-radius:30px;background:linear-gradient(135deg,#9560ad,#623778);color:#fff;border:1px solid #e0b5f4;cursor:pointer;letter-spacing:4px;font-weight:700;box-shadow:0 0 25px rgba(224,181,244,.28),inset 0 0 15px rgba(255,255,255,.12);transition:.3s}
+.gold-btn:hover{transform:translateY(-3px);box-shadow:0 0 35px rgba(224,181,244,.55);background:linear-gradient(135deg,#b27acb,#784192)}
+@keyframes introOrbit{to{transform:rotate(360deg)}}
+.app{min-height:100vh;display:flex;justify-content:center;align-items:center;opacity:0;transform:scale(.94);transition:all 1s ease;position:relative}
+.app.show{opacity:1;transform:scale(1)}
+.frame-outer{background:rgba(65,44,44,.2);backdrop-filter:blur(8px);padding:10px;border-radius:25px;box-shadow:0 0 25px rgba(223,151,238,.25)}
+.frame-inner{background:rgba(209,131,224,.226);backdrop-filter:blur(12px);border-radius:20px;padding:15px}
+.container{display:flex;background:rgb(174,96,192);border-radius:15px;width:min(600px,90vw);height:min(440px,78vh);min-height:360px;position:relative;border:2px solid rgba(243,176,240,.35);box-shadow:0 0 18px rgba(255,255,255,.15),inset 0 0 12px rgba(255,255,255,.08)}
+.sidebar{width:35%;min-width:185px;background-color:rgba(83,27,94,.753);border-radius:15px 0 0 15px;padding:10px 17px;display:flex;flex-direction:column;align-items:center;position:relative}
+.sidebar:after{content:"";position:absolute;top:12px;right:0;width:2px;height:calc(100% - 24px);background:linear-gradient(transparent,rgba(255,255,255,.6),transparent)}
+.profile-pic img{width:120px;height:120px;margin-top:17px;border-radius:50%;object-fit:cover;border:6px solid rgba(237,187,250,.5)}
+.menu{width:100%;flex:1;position:relative;padding-bottom:70px}
+.menu-buttons{margin:25px auto 0;width:82%;display:flex;flex-direction:column;gap:14px}
+.menu-btn{display:flex;align-items:center;justify-content:center;padding:7px 3px;border-radius:10px;cursor:pointer;font-weight:600;color:#ffffffe3;transition:all .3s ease;position:relative;overflow:hidden;backdrop-filter:blur(12px);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.35));border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 0 12px rgba(255,255,255,.12);background-image:linear-gradient(90deg,#ffd1dc,#e0c3ff,#c3f0ff,#ffd1dc);background-size:300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:menuTextFlow 4s linear infinite}
+@keyframes menuTextFlow{from{background-position:0%}to{background-position:300%}}
+.menu-btn:hover{transform:translateX(4px)}.menu-btn.active{transform:scale(1.06);filter:drop-shadow(0 0 5px rgba(255,255,255,.35))}
+.content{flex:1;min-width:0;background:rgba(0,0,0,.35);border-radius:0 15px 15px 0;position:relative;overflow:hidden}
+.section{width:100%;height:100%;display:none;animation:fadeIn .6s ease;overflow:auto}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.title-glass{display:flex;justify-content:center;margin:20px auto;width:fit-content;max-width:90%;padding:6px 20px;background:rgba(255,255,255,.15);backdrop-filter:blur(14px);border-radius:18px;border:1px solid rgba(255,255,255,.4)}
+.inicio-title,.amigos-title,.gallery-title{font-size:14px;font-weight:500;letter-spacing:2px;background:linear-gradient(90deg,#ffd6e8,#e0c3ff,#c3f0ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:glowMove 4s linear infinite}
+@keyframes glowMove{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+.inicio-wrapper{text-align:center;padding-top:12px}
+.nome-destaque{margin:45px auto 0;color:#dba4f4;font-size:clamp(32px,6vw,48px);font-weight:700;letter-spacing:3px;text-shadow:0 0 18px rgba(220,160,255,.65)}
+.sobremi-wrapper{padding:50px 20px;text-align:center}
+.sobremi-nombre{font-size:24px;font-weight:600;color:#fff}
+.sobremi-texto{font-size:13px;color:#eee;white-space:pre-line;margin-top:15px;line-height:1.7}
+.gallery-box{height:280px;position:relative;margin-top:20px}
+.slider{display:flex;justify-content:center;align-items:center;height:100%;position:relative}
+.slide{position:absolute;width:150px;height:220px;border-radius:12px;overflow:hidden;transition:.5s;filter:brightness(.4);transform:scale(.8)}
+.slide.active{transform:scale(1.1);filter:brightness(1);z-index:2;border:2px solid #fff}
+.slide.left{transform:translateX(-120px) scale(.8);opacity:.6}
+.slide.right{transform:translateX(120px) scale(.8);opacity:.6}
+.slide img{width:100%;height:100%;object-fit:cover}
+.nav{position:absolute;top:50%;background:rgba(255,255,255,.3);color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10}
+.nav.prev{left:10px}.nav.next{right:10px}
+.reproductor{position:fixed;bottom:35px;left:30px;width:100px;height:42px;background:linear-gradient(145deg,#e0e0e0,#d6d6d6);border-radius:25px;display:flex;align-items:center;justify-content:flex-end;padding:5px 8px;transition:all .5s ease;box-shadow:0 4px 8px rgba(0,0,0,.2);overflow:hidden;z-index:9999}
+.reproductor.expandido{width:220px}
+.song-info{opacity:0;width:90px;transform:translateX(-20px);transition:all .5s ease;color:#000;font-size:10px}
+.reproductor.expandido .song-info{opacity:1;transform:translateX(0)}
+.titulo,.cancion{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.titulo{font-weight:600}.cancion{opacity:.8}
+.controles{display:flex;align-items:center;gap:4px}
+.btn-control{background:#000;color:#fff;border:none;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:10px;display:flex;align-items:center;justify-content:center;transition:.3s}
+.btn-control:hover{background:#333;transform:scale(1.1)}
+#security-alert{position:fixed;bottom:-60px;left:50%;transform:translateX(-50%);background:rgba(209,131,224,.4);backdrop-filter:blur(15px);color:#fff;padding:12px 30px;border-radius:15px;border:1px solid rgba(255,255,255,.4);font-size:13px;font-weight:600;transition:bottom .5s ease;z-index:100001;box-shadow:0 0 15px rgba(0,0,0,.3);white-space:nowrap}
+#security-alert.show{bottom:20px}
+.cursor-dot{position:fixed;pointer-events:none;z-index:100000;transform:translate(-50%,-50%);width:6px;height:6px;background:#fff;border-radius:50%}
+.star-explosion{position:fixed;width:8px;height:8px;background:#be4dff;border-radius:50%;pointer-events:none;animation:explode .6s forwards;z-index:100000}
+@keyframes explode{0%{transform:scale(1);opacity:1}100%{transform:scale(4);opacity:0}}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.footer{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:10px;color:rgba(255,255,255,.5)}
+.amigos-collage{position:relative;height:250px;margin-top:20px}
+.amigo-polaroid{position:absolute;width:120px;background:rgba(255,255,255,.1);padding:5px;border-radius:5px;cursor:pointer;transition:.3s}
+.amigo-polaroid:hover{transform:scale(1.06) rotate(0)}
+.amigo-polaroid img{width:100%;border-radius:3px}
+.amigo-polaroid p{margin:5px 0 0;color:#fff;font-size:10px;text-align:center}
+.polaroid-0{left:50px;transform:rotate(-5deg)}.polaroid-1{right:50px;transform:rotate(5deg)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;justify-content:center;align-items:center;z-index:10000}
+.modal-overlay.active{display:flex}
+.modal-contenido{background:#d29bf1;padding:20px;border-radius:15px;text-align:center;width:250px;color:#32143e}
+.modal-contenido button{border:0;border-radius:8px;padding:7px 15px;background:#784192;color:#fff}
+html,body,*{cursor:none!important}
+@media(max-width:620px){.app{padding:10px}.frame-outer{padding:6px}.frame-inner{padding:8px}.container{width:94vw;height:75vh;min-height:330px}.sidebar{width:34%;min-width:115px;padding:8px}.profile-pic img{width:85px;height:85px}.menu-buttons{width:95%;gap:12px}.menu-btn{font-size:11px}.reproductor{left:8px;bottom:10px;transform:scale(.85);transform-origin:left bottom}.reproductor.expandido{width:210px}.sobremi-wrapper{padding:35px 10px}.amigo-polaroid{width:95px}.polaroid-0{left:15px}.polaroid-1{right:15px}.footer{bottom:2px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
-<body ondragstart="return false">
+<body>
+<div class="cursor-dot"></div>
 <div id="security-alert">Copyright - Acesso Proibido</div>
-<div class="cursor-dot" id="cursor-dot"></div>
-
-<div id="splash-screen">
-  <div class="splash-orbit"></div>
-  <div class="splash-content">
-    <div class="splash-mark">✧</div>
-    <button id="enter-btn">ENTER</button>
-  </div>
+<div id="intro"><div class="intro-light"></div><div class="intro-center"><button class="gold-btn" type="button">ENTER</button></div></div>
+<canvas id="stars"></canvas>
+<div class="app">
+<div class="frame-outer"><div class="frame-inner"><div class="container">
+<div class="sidebar">
+<div class="profile-pic"><img src="https://xatimg.com/image/H3nFl0QOK3f7.jpg" alt="Foto do perfil"></div>
+<div class="menu"><div class="menu-buttons">
+<div class="menu-btn active" onclick="showSection('inicio',this)">♡ Início ♡</div>
+<div class="menu-btn" onclick="showSection('sobremi',this)">♡ Sobre mim ♡</div>
+<div class="menu-btn" onclick="showSection('amigos',this)">♡ Amigos ♡</div>
+<div class="menu-btn" onclick="showSection('galeria',this)">♡ Galeria ♡</div>
+<div class="reproductor" id="reproductor">
+<div class="song-info"><p class="titulo" id="artist">Avicii</p><p class="cancion" id="title">Without You</p></div>
+<div class="controles"><button class="btn-control" id="volBtn" aria-label="Alternar volume">🔊</button><button class="btn-control" id="nextBtn" aria-label="Próxima música">⏭</button><button class="btn-control" id="playBtn" aria-label="Reproduzir ou pausar">▶</button></div>
+<audio id="audio" preload="none"></audio>
 </div>
-
-<div class="page-shell">
-  <div class="topline"><span><i class="tiny-dot"></i>MY SPACE</span><span>✧ PERSONAL PAGE ✧</span></div>
-  <main class="main-container">
-    <section class="profile-header">
-      <div class="profile-pic-placeholder">
-        <img src="https://i.imgur.com/8WljPtb.png" alt="Perfil" ondragstart="return false">
-      </div>
-      <div class="profile-info">
-        <h2>Name</h2>
-        <p>ID: 123456 <img src="https://flagsapi.com/BR/flat/64.png" alt="Brasil" class="country-flag"></p>
-        <img src="https://i.imgur.com/xeDEEso.gif" class="profile-decoration" alt="" ondragstart="return false">
-      </div>
-    </section>
-
-    <div class="content-grid">
-      <div class="left-column">
-        <section class="section-card">
-          <div class="section-heading"><h3>EXPLORE</h3><span>✧</span></div>
-          <div class="apps-grid">
-            <div class="time-date-widget">
-              <div id="clock-display">00:00:00</div>
-              <div id="date-full">...</div>
-            </div>
-            <a class="app-icon" onclick="openModal('modal-about')" aria-label="Sobre mim">
-              <img src="https://i.imgur.com/ZkoL5We.png" class="sobre-mim-img" alt="Sobre Mim" ondragstart="return false">
-            </a>
-            <div class="app-icon" onclick="openModal('modal-gallery')" role="button" tabindex="0" aria-label="Abrir galeria">
-              <img src="https://i.imgur.com/0h6IQIZ.jpeg" class="gif-widget" alt="Galeria" ondragstart="return false">
-            </div>
-          </div>
-        </section>
-      </div>
-      <div class="right-column">
-        <section class="section-card">
-          <div class="section-heading"><h3>NOW PLAYING</h3><span>♫</span></div>
-          <div class="music-player">
-            <div class="equalizer-cover" id="equalizer">
-              <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
-            </div>
-            <div id="track-title">Carregando...</div>
-            <div id="track-artist" style="display:none">...</div>
-            <input type="range" id="volume-slider" min="0" max="1" step="0.1" value="0.5" aria-label="Volume">
-            <div class="controls">
-              <span id="prev-btn" aria-label="Música anterior">⏮</span>
-              <span id="play-btn" style="font-size:1.5rem" aria-label="Reproduzir ou pausar">▶</span>
-              <span id="next-btn" aria-label="Próxima música">⏭</span>
-            </div>
-            <audio id="audio-player" preload="none"></audio>
-          </div>
-        </section>
-        <section class="section-card" style="text-align:center;background:linear-gradient(120deg,#fff8fb,#f2fcfd)">
-          <div style="font-size:1.8rem;color:#e7bfd1">♡</div>
-          <div style="font-size:.76rem;color:#999;letter-spacing:1px">A LITTLE CORNER OF THE INTERNET</div>
-        </section>
-      </div>
-    </div>
-    <div class="footer-copyright">©2026 By:Gabr</div>
-  </main>
+</div></div>
 </div>
-
-<div id="modal-about" class="modal-overlay">
-  <div class="modal-box">
-    <div class="modal-close" onclick="closeModal('modal-about')">✕</div>
-    <h3>✨ Sobre Mim ✨</h3>
-    <img src="https://i.imgur.com/8WljPtb.png" alt="Perfil" style="width:80px;height:80px;object-fit:cover;border-radius:50%;margin-bottom:10px" ondragstart="return false">
-    <p>Soy tranquila, sensible y me gustan os espaços que transmitem calma. Disfruto os detalhes simples.</p>
-  </div>
+<div class="content">
+<div class="section active" id="inicio"><div class="inicio-wrapper"><div class="title-glass"><div class="inicio-title">Bem vindos ao meu Xatspace</div></div><div class="nome-destaque">Nome</div></div></div>
+<div class="section" id="sobremi"><div class="sobremi-wrapper"><div class="sobremi-nombre">Nome</div><div style="color:#ffffffb0;font-size:12px">ID: 123456789</div><div class="sobremi-texto"><span id="typing"></span></div></div></div>
+<div class="section" id="amigos"><div class="title-glass"><div class="amigos-title">MEUS AMIGOS</div></div><div class="amigos-collage">
+<div class="amigo-polaroid polaroid-0" onclick="openModal('Amigo 1','Frase!')"><img src="https://xatimg.com/image/PEq5yNtkJRP3.jpg" alt="Amigo 1"><p>Name</p></div>
+<div class="amigo-polaroid polaroid-1" onclick="openModal('Amigo 2','Frase.')"><img src="https://xatimg.com/image/H3nFl0QOK3f7.jpg" alt="Amigo 2"><p>name</p></div>
+</div></div>
+<div class="section" id="galeria"><div class="title-glass"><div class="gallery-title">GALERIA</div></div><div class="gallery-box"><div class="slider">
+<div class="slide active"><img src="https://xatimg.com/image/q3UtxK6jIr20.jpg" alt="Foto 1"></div>
+<div class="slide right"><img src="https://xatimg.com/image/K6IVS49hl2wQ.jpg" alt="Foto 2"></div>
+<div class="slide"><img src="https://xatimg.com/image/q3UtxK6jIr20.jpg" alt="Foto 3"></div>
+</div><div class="nav prev" onclick="prev()">❮</div><div class="nav next" onclick="next()">❯</div></div></div>
 </div>
-<div id="modal-gallery" class="modal-overlay">
-  <div class="modal-box">
-    <div class="modal-close" onclick="closeModal('modal-gallery')">✕</div>
-    <h3>🌸 Minha Galeria 🌸</h3>
-    <div class="gallery-container">
-      <button class="nav-btn prev-gallery" onclick="mudarSlide(-1)" aria-label="Foto anterior">❮</button>
-      <img id="gallery-img" src="" class="gallery-img" alt="Foto da galeria" ondragstart="return false">
-      <button class="nav-btn next-gallery" onclick="mudarSlide(1)" aria-label="Próxima foto">❯</button>
-    </div>
-    <p id="gallery-counter" style="font-size:.8rem;color:#888;margin-top:10px"></p>
-  </div>
+</div></div></div></div>
+<div class="footer">By: Tommy</div>
 </div>
-
+<div class="modal-overlay" id="modal"><div class="modal-contenido"><h3 id="modalNombre"></h3><p id="modalDesc"></p><button onclick="closeModal()">Fechar</button></div></div>
 <script>
-function showSecurityAlert(){
-  const alertBox=document.getElementById('security-alert');
-  if(!alertBox)return;
-  alertBox.classList.add('show');
-  clearTimeout(window.securityAlertTimer);
-  window.securityAlertTimer=setTimeout(()=>alertBox.classList.remove('show'),2000);
-}
-document.addEventListener('contextmenu',e=>{e.preventDefault();showSecurityAlert()});
-document.addEventListener('keydown',e=>{
-  const key=e.key.toLowerCase();
-  if(key==='f12'||(e.ctrlKey&&key==='u')||(e.ctrlKey&&e.shiftKey&&['i','j','c'].includes(key))){
-    e.preventDefault();showSecurityAlert();
-  }
-});
-
-const playlist=[
-  {
-    name:"Avicii - Without You (Sound Rush Hardstyle Bootleg)",
-    url:"https://www.dropbox.com/scl/fi/aegixxxxvyy4io0nbkky4/Avicii-Without-You-Sound-Rush-Hardstyle-Bootleg-MP3_128K.mp3?rlkey=cdz4nel7sd6yei8r3b4nm8r58&st=2ldonj76&raw=1"
-  },
-  {
-    name:"Billie Eilish - Bad Guy (Tiesto Remix)",
-    url:"https://www.dropbox.com/scl/fi/5egzcbhoow3h4u0csxp5s/Billie-Eilish-Bad-Guy-Ti-sto-Remix.mp3?rlkey=2p7vsfo6lv8oxmis7iv1nih2f&st=2ldonj76&raw=1"
-  }
+function showAlert(){const alertBox=document.getElementById('security-alert');alertBox.classList.add('show');setTimeout(()=>alertBox.classList.remove('show'),2000)}
+document.addEventListener('contextmenu',e=>{e.preventDefault();showAlert()});
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='u'){e.preventDefault();showAlert();return false}});
+document.addEventListener('selectstart',e=>e.preventDefault());
+const songs=[
+{artist:"Avicii",title:"Without You (Sound Rush Hardstyle Bootleg)",src:"https://www.dropbox.com/scl/fi/aegixxxxvyy4io0nbkky4/Avicii-Without-You-Sound-Rush-Hardstyle-Bootleg-MP3_128K.mp3?rlkey=cdz4nel7sd6yei8r3b4nm8r58&st=2ldonj76&raw=1"},
+{artist:"Billie Eilish",title:"Bad Guy (Tiesto Remix)",src:"https://www.dropbox.com/scl/fi/5egzcbhoow3h4u0csxp5s/Billie-Eilish-Bad-Guy-Ti-sto-Remix.mp3?rlkey=2p7vsfo6lv8oxmis7iv1nih2f&st=2ldonj76&raw=1"}
 ];
-let idx=0;
-const audio=document.getElementById('audio-player');
-const playBtn=document.getElementById('play-btn');
-const equalizer=document.getElementById('equalizer');
-function loadTrack(i){
-  audio.src=playlist[i].url;
-  document.getElementById('track-title').textContent=playlist[i].name;
-}
-function playTrack(){
-  audio.play().then(()=>{
-    playBtn.textContent='⏸';
-    equalizer.classList.add('playing');
-  }).catch(()=>{
-    playBtn.textContent='▶';
-    equalizer.classList.remove('playing');
-  });
-}
-function pauseTrack(){
-  audio.pause();playBtn.textContent='▶';equalizer.classList.remove('playing');
-}
-audio.addEventListener('ended',()=>{
-  idx=(idx+1)%playlist.length;loadTrack(idx);playTrack();
-});
-audio.addEventListener('pause',()=>{
-  if(audio.ended)return;
-  playBtn.textContent='▶';equalizer.classList.remove('playing');
-});
-audio.addEventListener('play',()=>{
-  playBtn.textContent='⏸';equalizer.classList.add('playing');
-});
-playBtn.addEventListener('click',()=>audio.paused?playTrack():pauseTrack());
-document.getElementById('next-btn').addEventListener('click',()=>{
-  idx=(idx+1)%playlist.length;loadTrack(idx);playTrack();
-});
-document.getElementById('prev-btn').addEventListener('click',()=>{
-  idx=(idx-1+playlist.length)%playlist.length;loadTrack(idx);playTrack();
-});
-document.getElementById('volume-slider').addEventListener('input',e=>audio.volume=Number(e.target.value));
-audio.volume=.5;
-loadTrack(idx);
-
-const galeriaFotos=[
-  "https://i.imgur.com/0h6IQIZ.jpeg",
-  "https://i.imgur.com/0h6IQIZ.jpeg",
-  "https://i.imgur.com/0h6IQIZ.jpeg",
-  "https://i.imgur.com/0h6IQIZ.jpeg",
-  "https://i.imgur.com/0h6IQIZ.jpeg"
-];
-let fotoAtual=0;
-function carregarSlide(){
-  document.getElementById('gallery-img').src=galeriaFotos[fotoAtual];
-  document.getElementById('gallery-counter').textContent=`Foto ${fotoAtual+1} de ${galeriaFotos.length}`;
-}
-function mudarSlide(direcao){
-  fotoAtual=(fotoAtual+direcao+galeriaFotos.length)%galeriaFotos.length;
-  carregarSlide();
-}
-carregarSlide();
-
-function updateTime(){
-  const now=new Date();
-  document.getElementById('clock-display').textContent=now.toLocaleTimeString('pt-BR');
-  document.getElementById('date-full').textContent=now.toLocaleDateString('pt-BR',{day:'numeric',month:'long',year:'numeric'});
-}
-updateTime();setInterval(updateTime,1000);
-
-const cursor=document.getElementById('cursor-dot');
-document.addEventListener('mousemove',e=>{
-  cursor.style.left=e.clientX+'px';cursor.style.top=e.clientY+'px';
-  if(Math.random()>.82)createStar(e.clientX,e.clientY);
-});
-function createStar(x,y){
-  const star=document.createElement('div');
-  star.className='star-particle';star.textContent='★';
-  star.style.left=x+'px';star.style.top=y+'px';
-  star.style.color=['#FFD6E7','#E0F7FA','#FFF9C4'][Math.floor(Math.random()*3)];
-  document.body.appendChild(star);
-  setTimeout(()=>star.remove(),1000);
-}
-const enterBtn=document.getElementById('enter-btn');
-const splashScreen=document.getElementById('splash-screen');
-enterBtn.addEventListener('click',()=>{
-  splashScreen.style.opacity='0';
-  splashScreen.style.visibility='hidden';
-  setTimeout(()=>{splashScreen.style.display='none';playTrack()},650);
-});
-function openModal(id){const modal=document.getElementById(id);if(modal)modal.classList.add('modal-active')}
-function closeModal(id){const modal=document.getElementById(id);if(modal)modal.classList.remove('modal-active')}
-document.querySelectorAll('.modal-overlay').forEach(modal=>{
-  modal.addEventListener('click',e=>{if(e.target===modal)modal.classList.remove('modal-active')});
-});
-document.addEventListener('keydown',e=>{
-  if(e.key==='Escape')document.querySelectorAll('.modal-active').forEach(m=>m.classList.remove('modal-active'));
-});
+let current=0,isPlaying=false,isMuted=false;
+const audio=document.getElementById("audio"),playBtn=document.getElementById("playBtn"),volBtn=document.getElementById("volBtn"),artistTxt=document.getElementById("artist"),titleTxt=document.getElementById("title");
+function updatePlayButton(){isPlaying=!audio.paused;playBtn.textContent=isPlaying?"❚❚":"▶"}
+function loadSong(index,autoplay=true){current=(index+songs.length)%songs.length;audio.src=songs[current].src;artistTxt.textContent=songs[current].artist;titleTxt.textContent=songs[current].title;if(autoplay)audio.play().then(updatePlayButton).catch(updatePlayButton)}
+document.querySelector(".gold-btn").addEventListener("click",()=>{const intro=document.getElementById("intro");intro.style.opacity="0";intro.style.visibility="hidden";setTimeout(()=>{intro.style.display="none";document.querySelector(".app").classList.add("show");loadSong(current,true)},900)});
+playBtn.addEventListener("click",e=>{e.stopPropagation();if(audio.paused)audio.play().then(updatePlayButton).catch(updatePlayButton);else audio.pause();});
+audio.addEventListener("play",updatePlayButton);audio.addEventListener("pause",updatePlayButton);
+volBtn.addEventListener("click",e=>{e.stopPropagation();isMuted=!isMuted;audio.muted=isMuted;volBtn.textContent=isMuted?"🔇":"🔊"});
+document.getElementById("nextBtn").addEventListener("click",e=>{e.stopPropagation();loadSong(current+1,true)});
+audio.addEventListener("ended",()=>loadSong(current+1,true));
+const reproductor=document.getElementById("reproductor");reproductor.addEventListener("mouseenter",()=>reproductor.classList.add("expandido"));reproductor.addEventListener("mouseleave",()=>reproductor.classList.remove("expandido"));
+const texto="Sei que você sente falta daquela pessoa que você tirou do seu caminho ou que mesmo ela te tirou. Para lembrar que essa pessoa já não é quem você amou/quis algum dia. Essa pessoa mudou, talvez para melhor ou para pior, por isso a função dela nesta vida já terminou, já chegou ao fim, deixe-a ir, agradeça pelo aprendizado e por mais doloroso que seja, aceite o fim.";
+let typingIndex=0,typingStarted=false;
+function typingEffect(){if(typingStarted)return;typingStarted=true;const target=document.getElementById("typing");function type(){if(typingIndex<texto.length){target.textContent+=texto.charAt(typingIndex++);setTimeout(type,35)}}type()}
+function showSection(id,el){document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".menu-btn").forEach(b=>b.classList.remove("active"));el.classList.add("active");if(id==="sobremi")typingEffect();if(id==="galeria")updateGallery()}
+function openModal(n,d){document.getElementById("modalNombre").textContent=n;document.getElementById("modalDesc").textContent=d;document.getElementById("modal").classList.add("active")}
+function closeModal(){document.getElementById("modal").classList.remove("active")}
+const slides=document.querySelectorAll(".slide");let currentSlide=0;
+function updateGallery(){slides.forEach((s,idx)=>{s.className="slide";if(idx===currentSlide)s.classList.add("active");else if(idx===(currentSlide-1+slides.length)%slides.length)s.classList.add("left");else if(idx===(currentSlide+1)%slides.length)s.classList.add("right")})}
+function next(){currentSlide=(currentSlide+1)%slides.length;updateGallery()}
+function prev(){currentSlide=(currentSlide-1+slides.length)%slides.length;updateGallery()}
+const dot=document.querySelector(".cursor-dot");
+document.addEventListener("mousemove",e=>{dot.style.left=e.clientX+"px";dot.style.top=e.clientY+"px"},{passive:true});
+document.addEventListener("click",e=>{if(e.target.closest("button,.menu-btn,.nav,.amigo-polaroid,.gold-btn")){const s=document.createElement("div");s.className="star-explosion";s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.appendChild(s);setTimeout(()=>s.remove(),600)}});
+const canvas=document.getElementById("stars"),ctx=canvas.getContext("2d");let w,h;
+function res(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight}
+window.addEventListener("resize",res);res();
+const parts=Array.from({length:75},()=>({x:Math.random()*w,y:Math.random()*h,s:Math.random()*.45+.15}));
+function draw(){ctx.clearRect(0,0,w,h);ctx.fillStyle="#d7beeb";parts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,1,0,Math.PI*2);ctx.fill();p.y+=p.s;if(p.y>h)p.y=-5});requestAnimationFrame(draw)}
+draw();
+updateGallery();
 </script>
 </body>
 </html>
