@@ -2,568 +2,164 @@
 <html lang="pt-br">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Xatspace Glass</title>
-
 <style>
-body{
-  margin:0;
-  height:100vh;
-  font-family:'Poppins',sans-serif;
-  background:#5b3a73; 
-  overflow:hidden;
-  user-select: none; /* Trava de seleção CSS */
-  -webkit-user-select: none;
-}
-
-.app {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  opacity: 0;
-  transform: scale(0.92);
-  transition: all 1.2s ease;
-}
-
-.app.show {
-  opacity: 1;
-  transform: scale(1);
-}
-
-.frame-outer {
-  background: rgba(65, 44, 44, 0.2);
-  backdrop-filter: blur(8px);
-  padding: 10px;
-  border-radius: 25px;
-  box-shadow: 0 0 25px rgba(223, 151, 238, 0.25);
-}
-
-.frame-inner {
-  background: rgba(209, 131, 224, 0.226);
-  backdrop-filter: blur(12px);
-  border-radius: 20px;
-  padding: 15px;
-}
-
-.container {
-  display: flex;
-  background: rgb(174, 96, 192);
-  border-radius: 15px;
-  width: 600px;
-  height: 440px;
-  position: relative;
-  border: 2px solid rgba(243, 176, 240, 0.35);
-  box-shadow:
-    0 0 18px rgba(255,255,255,0.15),
-    inset 0 0 12px rgba(255,255,255,0.08);
-}
-
-/* ===== SIDEBAR ===== */
-.sidebar {
-  width: 35%;
-  background-color: rgba(83, 27, 94, 0.753);
-  border-radius: 15px 0 0 15px;
-  padding: 10px 17px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  position: relative;
-}
-
-.sidebar::after {
-  content: "";
-  position: absolute;
-  top: 12px;
-  right: 0;
-  width: 2px;
-  height: 100%;
-  background: linear-gradient(transparent, rgba(255,255,255,0.6), transparent);
-}
-
-.profile-pic img {
-  width: 120px;
-  height: 120px;
-  margin-top: 17px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 6px solid rgba(237, 187, 250, 0.5);
-}
-
-.menu {
-  width: 100%;
-  flex: 1;
-  position: relative;
-  padding-bottom: 70px;
-}
-
-.menu-buttons {
-  margin-left: 20px;
-  width: 80%;
-  margin-top: 25px;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.menu-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 4px 2px;
-  border-radius: 10px;
-  cursor: pointer;
-  font-weight: 600;
-  color: #ffffffe3;
-  transition: all .3s ease;
-  position: relative;
-  overflow: hidden;
-  backdrop-filter: blur(12px);
-  background: linear-gradient(180deg, rgba(255,255,255,.12), rgba(0,0,0,.35));
-  border: 1px solid rgba(255,255,255,.35);
-  box-shadow: inset 0 0 12px rgba(255,255,255,.12);
-  background-image: linear-gradient(90deg, #ffd1dc, #e0c3ff, #c3f0ff, #ffd1dc);
-  background-size: 300%;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: menuTextFlow 4s linear infinite;
-}
-
-@keyframes menuTextFlow {
-  from { background-position: 0%; }
-  to { background-position: 300%; }
-}
-
-.menu-btn:hover { transform: translateX(4px); }
-.menu-btn.active { transform: scale(1.07); }
-
-/* ===== CONTENIDO ===== */
-.content {
-  flex: 1;
-  background: rgba(0,0,0,.35);
-  border-radius: 0 15px 15px 0;
-  position: relative;
-  overflow: hidden;
-}
-
-.section {
-  width: 100%;
-  height: 100%;
-  display: none;
-  animation: fadeIn .6s ease;
-}
-
-.section.active { display: block; }
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* ===== REPRODUCTOR ===== */
-.reproductor {
-  position: fixed;
-  bottom: 35px;
-  left: 30px;
-  width: 100px;
-  height: 42px;
-  background: linear-gradient(145deg, #e0e0e0, #d6d6d6);
-  border-radius: 25px;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  padding: 5px 8px;
-  transition: all 0.5s ease;
-  box-shadow: 0 4px 8px rgba(0,0,0,.2);
-  overflow: hidden;
-  z-index: 9999;
-}
-
-.reproductor.expandido { width: 220px; }
-
-.song-info {
-  opacity: 0;
-  width: 90px;
-  transform: translateX(-20px);
-  transition: all .5s ease;
-  color: #000;
-  font-size: 10px;
-}
-
-.reproductor.expandido .song-info { opacity: 1; transform: translateX(0); }
-
-.titulo { margin: 0; font-weight: 600; white-space: nowrap; overflow: hidden; }
-.cancion { margin: 0; opacity: .8; white-space: nowrap; overflow: hidden; }
-
-.controles {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-}
-
-.btn-control {
-  background: #000;
-  color: #fff;
-  border: none;
-  border-radius: 50%;
-  width: 22px;
-  height: 22px;
-  cursor: pointer;
-  font-size: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: 0.3s;
-}
-
-.btn-control:hover { background: #333; transform: scale(1.1); }
-
-/* ===== TITULOS GLASS ===== */
-.title-glass {
-  display: flex;
-  justify-content: center;
-  margin: 20px auto;
-  width: fit-content;
-  padding: 6px 20px;
-  background: rgba(255,255,255,.15);
-  backdrop-filter: blur(14px);
-  border-radius: 18px;
-  border: 1px solid rgba(255,255,255,.4);
-}
-
-.inicio-title, .amigos-title, .gallery-title {
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: 2px;
-  background: linear-gradient(90deg, #ffd6e8, #e0c3ff, #c3f0ff);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: glowMove 4s linear infinite;
-}
-
-@keyframes glowMove {
-  from { filter: hue-rotate(0deg); }
-  to { filter: hue-rotate(360deg); }
-}
-
-/* ===== SOBRE MI ===== */
-.sobremi-wrapper { padding: 50px 20px; text-align: center; }
-.sobremi-nombre { font-size: 24px; font-weight: 600; color: #fff; }
-.sobremi-texto { font-size: 13px; color: #eee; white-space: pre-line; margin-top: 15px; }
-
-/* ===== GALERIA ===== */
-.gallery-box { height: 280px; position: relative; margin-top: 20px; }
-.slider { display: flex; justify-content: center; align-items: center; height: 100%; position: relative; }
-.slide { position: absolute; width: 150px; height: 220px; border-radius: 12px; overflow: hidden; transition: .5s; filter: brightness(0.4); transform: scale(0.8); }
-.slide.active { transform: scale(1.1); filter: brightness(1); z-index: 2; border: 2px solid #fff; }
-.slide.left { transform: translateX(-120px) scale(0.8); opacity: 0.6; }
-.slide.right { transform: translateX(120px) scale(0.8); opacity: 0.6; }
-.slide img { width: 100%; height: 100%; object-fit: cover; }
-
-.nav { position: absolute; top: 50%; background: rgba(255,255,255,0.3); color: #fff; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; }
-.nav.prev { left: 10px; }
-.nav.next { right: 10px; }
-
-/* ===== ALERTA SEGURANÇA ===== */
-#security-alert {
-  position: fixed;
-  bottom: -60px;
-  left: 50%;
-  transform: translateX(-50%);
-  background: rgba(209, 131, 224, 0.4);
-  backdrop-filter: blur(15px);
-  color: #fff;
-  padding: 12px 30px;
-  border-radius: 15px;
-  border: 1px solid rgba(255,255,255,0.4);
-  font-size: 13px;
-  font-weight: 600;
-  transition: bottom 0.5s ease;
-  z-index: 100001;
-  box-shadow: 0 0 15px rgba(0,0,0,0.3);
-}
-
-#security-alert.show { bottom: 20px; }
-
-/* ===== INTRO & CURSOR ===== */
-#intro { position: fixed; inset: 0; background: #3b1c49; display: flex; justify-content: center; align-items: center; z-index: 99999; transition: 1s; }
-.gold-btn { padding: 15px 40px; border-radius: 30px; background: #784192; color: #fff; border: 2px solid #a737d4; cursor: pointer; letter-spacing: 2px; }
-
-.cursor-dot { position: fixed; pointer-events: none; z-index: 100000; transform: translate(-50%, -50%); width: 6px; height: 6px; background: #fff; border-radius: 50%; }
-
-.star-explosion { position: fixed; width: 8px; height: 8px; background: #be4dff; border-radius: 50%; pointer-events: none; animation: explode .6s forwards; }
-@keyframes explode { 0% { transform: scale(1); opacity: 1; } 100% { transform: scale(4); opacity: 0; } }
-
-#stars { position: fixed; inset: 0; z-index: -1; }
-.footer { position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); font-size: 10px; color: rgba(255,255,255,0.5); }
-
-/* AMIGOS COLLAGE */
-.amigos-collage { position: relative; height: 250px; margin-top: 20px; }
-.amigo-polaroid { position: absolute; width: 120px; background: rgba(255,255,255,0.1); padding: 5px; border-radius: 5px; cursor: pointer; transition: 0.3s; }
-.amigo-polaroid img { width: 100%; border-radius: 3px; }
-.amigo-polaroid p { margin: 5px 0 0; color: #fff; font-size: 10px; text-align: center; }
-.polaroid-0 { left: 50px; transform: rotate(-5deg); }
-.polaroid-1 { right: 50px; transform: rotate(5deg); }
-
-.modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: none; justify-content: center; align-items: center; z-index: 10000; }
-.modal-overlay.active { display: flex; }
-.modal-contenido { background: #d29bf1; padding: 20px; border-radius: 15px; text-align: center; width: 250px; }
-
-html, body, * { cursor: none !important; }
+:root{--purple:#5b3a73;--deep:#291238;--mid:#784192;--pink:#d9a6ef;--glass:rgba(255,255,255,.12);--line:rgba(243,210,255,.38)}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;font-family:'Poppins','Segoe UI',sans-serif;background:var(--purple);overflow:hidden;color:#fff;user-select:none;-webkit-user-select:none}
+button{font:inherit}
+#intro{position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#80509a 0%,#512e68 43%,#2b1538 100%);transition:opacity .9s ease,visibility .9s ease}
+#intro:before,#intro:after{content:"";position:absolute;width:min(72vw,620px);aspect-ratio:1;border:1px solid rgba(255,220,255,.2);border-radius:50%;box-shadow:0 0 55px rgba(221,170,255,.13),inset 0 0 55px rgba(221,170,255,.1);animation:introOrbit 22s linear infinite}
+#intro:after{width:min(48vw,410px);border-color:rgba(255,220,255,.32);animation-direction:reverse;animation-duration:30s}
+.intro-light{position:absolute;width:220px;height:220px;border-radius:50%;background:#d58bff;filter:blur(110px);opacity:.35}
+.intro-center{position:relative;z-index:2}
+.gold-btn{position:relative;padding:16px 56px;border-radius:30px;background:linear-gradient(135deg,#9560ad,#623778);color:#fff;border:1px solid #e0b5f4;cursor:pointer;letter-spacing:4px;font-weight:700;box-shadow:0 0 25px rgba(224,181,244,.28),inset 0 0 15px rgba(255,255,255,.12);transition:.3s}
+.gold-btn:hover{transform:translateY(-3px);box-shadow:0 0 35px rgba(224,181,244,.55);background:linear-gradient(135deg,#b27acb,#784192)}
+@keyframes introOrbit{to{transform:rotate(360deg)}}
+.app{min-height:100vh;display:flex;justify-content:center;align-items:center;opacity:0;transform:scale(.94);transition:all 1s ease;position:relative}
+.app.show{opacity:1;transform:scale(1)}
+.frame-outer{background:rgba(65,44,44,.2);backdrop-filter:blur(8px);padding:10px;border-radius:25px;box-shadow:0 0 25px rgba(223,151,238,.25)}
+.frame-inner{background:rgba(209,131,224,.226);backdrop-filter:blur(12px);border-radius:20px;padding:15px}
+.container{display:flex;background:rgb(174,96,192);border-radius:15px;width:min(600px,90vw);height:min(440px,78vh);min-height:360px;position:relative;border:2px solid rgba(243,176,240,.35);box-shadow:0 0 18px rgba(255,255,255,.15),inset 0 0 12px rgba(255,255,255,.08)}
+.sidebar{width:35%;min-width:185px;background-color:rgba(83,27,94,.753);border-radius:15px 0 0 15px;padding:10px 17px;display:flex;flex-direction:column;align-items:center;position:relative}
+.sidebar:after{content:"";position:absolute;top:12px;right:0;width:2px;height:calc(100% - 24px);background:linear-gradient(transparent,rgba(255,255,255,.6),transparent)}
+.profile-pic img{width:120px;height:120px;margin-top:17px;border-radius:50%;object-fit:cover;border:6px solid rgba(237,187,250,.5)}
+.menu{width:100%;flex:1;position:relative;padding-bottom:70px}
+.menu-buttons{margin:25px auto 0;width:82%;display:flex;flex-direction:column;gap:14px}
+.menu-btn{display:flex;align-items:center;justify-content:center;padding:7px 3px;border-radius:10px;cursor:pointer;font-weight:600;color:#ffffffe3;transition:all .3s ease;position:relative;overflow:hidden;backdrop-filter:blur(12px);background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.35));border:1px solid rgba(255,255,255,.35);box-shadow:inset 0 0 12px rgba(255,255,255,.12);background-image:linear-gradient(90deg,#ffd1dc,#e0c3ff,#c3f0ff,#ffd1dc);background-size:300%;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:menuTextFlow 4s linear infinite}
+@keyframes menuTextFlow{from{background-position:0%}to{background-position:300%}}
+.menu-btn:hover{transform:translateX(4px)}.menu-btn.active{transform:scale(1.06);filter:drop-shadow(0 0 5px rgba(255,255,255,.35))}
+.content{flex:1;min-width:0;background:rgba(0,0,0,.35);border-radius:0 15px 15px 0;position:relative;overflow:hidden}
+.section{width:100%;height:100%;display:none;animation:fadeIn .6s ease;overflow:auto}
+.section.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.title-glass{display:flex;justify-content:center;margin:20px auto;width:fit-content;max-width:90%;padding:6px 20px;background:rgba(255,255,255,.15);backdrop-filter:blur(14px);border-radius:18px;border:1px solid rgba(255,255,255,.4)}
+.inicio-title,.amigos-title,.gallery-title{font-size:14px;font-weight:500;letter-spacing:2px;background:linear-gradient(90deg,#ffd6e8,#e0c3ff,#c3f0ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:glowMove 4s linear infinite}
+@keyframes glowMove{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+.inicio-wrapper{text-align:center;padding-top:12px}
+.nome-destaque{margin:45px auto 0;color:#dba4f4;font-size:clamp(32px,6vw,48px);font-weight:700;letter-spacing:3px;text-shadow:0 0 18px rgba(220,160,255,.65)}
+.sobremi-wrapper{padding:50px 20px;text-align:center}
+.sobremi-nombre{font-size:24px;font-weight:600;color:#fff}
+.sobremi-texto{font-size:13px;color:#eee;white-space:pre-line;margin-top:15px;line-height:1.7}
+.gallery-box{height:280px;position:relative;margin-top:20px}
+.slider{display:flex;justify-content:center;align-items:center;height:100%;position:relative}
+.slide{position:absolute;width:150px;height:220px;border-radius:12px;overflow:hidden;transition:.5s;filter:brightness(.4);transform:scale(.8)}
+.slide.active{transform:scale(1.1);filter:brightness(1);z-index:2;border:2px solid #fff}
+.slide.left{transform:translateX(-120px) scale(.8);opacity:.6}
+.slide.right{transform:translateX(120px) scale(.8);opacity:.6}
+.slide img{width:100%;height:100%;object-fit:cover}
+.nav{position:absolute;top:50%;background:rgba(255,255,255,.3);color:#fff;width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10}
+.nav.prev{left:10px}.nav.next{right:10px}
+.reproductor{position:fixed;bottom:35px;left:30px;width:100px;height:42px;background:linear-gradient(145deg,#e0e0e0,#d6d6d6);border-radius:25px;display:flex;align-items:center;justify-content:flex-end;padding:5px 8px;transition:all .5s ease;box-shadow:0 4px 8px rgba(0,0,0,.2);overflow:hidden;z-index:9999}
+.reproductor.expandido{width:220px}
+.song-info{opacity:0;width:90px;transform:translateX(-20px);transition:all .5s ease;color:#000;font-size:10px}
+.reproductor.expandido .song-info{opacity:1;transform:translateX(0)}
+.titulo,.cancion{margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.titulo{font-weight:600}.cancion{opacity:.8}
+.controles{display:flex;align-items:center;gap:4px}
+.btn-control{background:#000;color:#fff;border:none;border-radius:50%;width:22px;height:22px;cursor:pointer;font-size:10px;display:flex;align-items:center;justify-content:center;transition:.3s}
+.btn-control:hover{background:#333;transform:scale(1.1)}
+#security-alert{position:fixed;bottom:-60px;left:50%;transform:translateX(-50%);background:rgba(209,131,224,.4);backdrop-filter:blur(15px);color:#fff;padding:12px 30px;border-radius:15px;border:1px solid rgba(255,255,255,.4);font-size:13px;font-weight:600;transition:bottom .5s ease;z-index:100001;box-shadow:0 0 15px rgba(0,0,0,.3);white-space:nowrap}
+#security-alert.show{bottom:20px}
+.cursor-dot{position:fixed;pointer-events:none;z-index:100000;transform:translate(-50%,-50%);width:6px;height:6px;background:#fff;border-radius:50%}
+.star-explosion{position:fixed;width:8px;height:8px;background:#be4dff;border-radius:50%;pointer-events:none;animation:explode .6s forwards;z-index:100000}
+@keyframes explode{0%{transform:scale(1);opacity:1}100%{transform:scale(4);opacity:0}}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.footer{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);font-size:10px;color:rgba(255,255,255,.5)}
+.amigos-collage{position:relative;height:250px;margin-top:20px}
+.amigo-polaroid{position:absolute;width:120px;background:rgba(255,255,255,.1);padding:5px;border-radius:5px;cursor:pointer;transition:.3s}
+.amigo-polaroid:hover{transform:scale(1.06) rotate(0)}
+.amigo-polaroid img{width:100%;border-radius:3px}
+.amigo-polaroid p{margin:5px 0 0;color:#fff;font-size:10px;text-align:center}
+.polaroid-0{left:50px;transform:rotate(-5deg)}.polaroid-1{right:50px;transform:rotate(5deg)}
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;justify-content:center;align-items:center;z-index:10000}
+.modal-overlay.active{display:flex}
+.modal-contenido{background:#d29bf1;padding:20px;border-radius:15px;text-align:center;width:250px;color:#32143e}
+.modal-contenido button{border:0;border-radius:8px;padding:7px 15px;background:#784192;color:#fff}
+html,body,*{cursor:none!important}
+@media(max-width:620px){.app{padding:10px}.frame-outer{padding:6px}.frame-inner{padding:8px}.container{width:94vw;height:75vh;min-height:330px}.sidebar{width:34%;min-width:115px;padding:8px}.profile-pic img{width:85px;height:85px}.menu-buttons{width:95%;gap:12px}.menu-btn{font-size:11px}.reproductor{left:8px;bottom:10px;transform:scale(.85);transform-origin:left bottom}.reproductor.expandido{width:210px}.sobremi-wrapper{padding:35px 10px}.amigo-polaroid{width:95px}.polaroid-0{left:15px}.polaroid-1{right:15px}.footer{bottom:2px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
-
 <div class="cursor-dot"></div>
 <div id="security-alert">Copyright - Acesso Proibido</div>
-
-<div id="intro">
-  <button class="gold-btn">ENTRAR</button>
-</div>
-
+<div id="intro"><div class="intro-light"></div><div class="intro-center"><button class="gold-btn" type="button">ENTER</button></div></div>
 <canvas id="stars"></canvas>
-
 <div class="app">
-  <div class="frame-outer">
-    <div class="frame-inner">
-      <div class="container">
-        
-        <div class="sidebar">
-          <div class="profile-pic">
-            <img src="https://xatimg.com/image/H3nFl0QOK3f7.jpg">
-          </div>
-          <div class="menu">
-            <div class="menu-buttons">
-              <div class="menu-btn active" onclick="showSection('inicio', this)">♡ Inicio ♡</div>
-              <div class="menu-btn" onclick="showSection('sobremi', this)">♡ Sobre mim ♡</div>
-              <div class="menu-btn" onclick="showSection('amigos', this)">♡ Amigos ♡</div>
-              <div class="menu-btn" onclick="showSection('galeria', this)">♡ Galeria ♡</div>
-              
-              <div class="reproductor" id="reproductor">
-                <div class="song-info">
-                  <p class="titulo" id="artist">...</p>
-                  <p class="cancion" id="title">...</p>
-                </div>
-                <div class="controles">
-                  <button class="btn-control" id="volBtn">🔊</button>
-                  <button class="btn-control" id="nextBtn">⏭</button>
-                  <button class="btn-control" id="playBtn">▶</button>
-                </div>
-                <audio id="audio"></audio>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="content">
-          <div class="section active" id="inicio">
-            <div class="inicio-wrapper">
-              <div class="title-glass"><div class="inicio-title">Bem vindos ao meu Xatspace</div></div>
-              <div style="text-align:center; margin-top:30px;">
-                <img src="https://xatimg.com/image/ytKJxwb0uEco.gif" style="max-width:300px;">
-              </div>
-            </div>
-          </div>
-
-          <div class="section" id="sobremi">
-            <div class="sobremi-wrapper">
-              <div class="sobremi-nombre">Name</div>
-              <div style="color:#ffffffb0; font-size:12px;">ID: 123456789</div>
-              <div class="sobremi-texto"><span id="typing"></span></div>
-            </div>
-          </div>
-
-          <div class="section" id="amigos">
-            <div class="title-glass"><div class="amigos-title">MEUS AMIGOS</div></div>
-            <div class="amigos-collage">
-              <div class="amigo-polaroid polaroid-0" onclick="openModal('Amigo 1','Frase!')">
-                <img src="https://xatimg.com/image/PEq5yNtkJRP3.jpg"><p>Name</p>
-              </div>
-              <div class="amigo-polaroid polaroid-1" onclick="openModal('Amigo 2','Frase.')">
-                <img src="https://xatimg.com/image/H3nFl0QOK3f7.jpg"><p>name</p>
-              </div>
-            </div>
-          </div>
-
-          <div class="section" id="galeria">
-            <div class="title-glass"><div class="gallery-title">GALERIA</div></div>
-            <div class="gallery-box">
-              <div class="slider">
-                <div class="slide active"><img src="https://xatimg.com/image/q3UtxK6jIr20.jpg"></div>
-                <div class="slide right"><img src="https://xatimg.com/image/K6IVS49hl2wQ.jpg"></div>
-                <div class="slide"><img src="https://xatimg.com/image/q3UtxK6jIr20.jpg"></div>
-              </div>
-              <div class="nav prev" onclick="prev()">❮</div>
-              <div class="nav next" onclick="next()">❯</div>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </div>
-  </div>
-  <div class="footer">By: Tommy</div>
+<div class="frame-outer"><div class="frame-inner"><div class="container">
+<div class="sidebar">
+<div class="profile-pic"><img src="https://xatimg.com/image/H3nFl0QOK3f7.jpg" alt="Foto do perfil"></div>
+<div class="menu"><div class="menu-buttons">
+<div class="menu-btn active" onclick="showSection('inicio',this)">♡ Início ♡</div>
+<div class="menu-btn" onclick="showSection('sobremi',this)">♡ Sobre mim ♡</div>
+<div class="menu-btn" onclick="showSection('amigos',this)">♡ Amigos ♡</div>
+<div class="menu-btn" onclick="showSection('galeria',this)">♡ Galeria ♡</div>
+<div class="reproductor" id="reproductor">
+<div class="song-info"><p class="titulo" id="artist">Avicii</p><p class="cancion" id="title">Without You</p></div>
+<div class="controles"><button class="btn-control" id="volBtn" aria-label="Alternar volume">🔊</button><button class="btn-control" id="nextBtn" aria-label="Próxima música">⏭</button><button class="btn-control" id="playBtn" aria-label="Reproduzir ou pausar">▶</button></div>
+<audio id="audio" preload="none"></audio>
 </div>
-
-<div class="modal-overlay" id="modal">
-  <div class="modal-contenido">
-    <h3 id="modalNombre"></h3>
-    <p id="modalDesc"></p>
-    <button onclick="closeModal()" style="cursor:pointer;">Fechar</button>
-  </div>
+</div></div>
 </div>
-
+<div class="content">
+<div class="section active" id="inicio"><div class="inicio-wrapper"><div class="title-glass"><div class="inicio-title">Bem vindos ao meu Xatspace</div></div><div class="nome-destaque">Nome</div></div></div>
+<div class="section" id="sobremi"><div class="sobremi-wrapper"><div class="sobremi-nombre">Nome</div><div style="color:#ffffffb0;font-size:12px">ID: 123456789</div><div class="sobremi-texto"><span id="typing"></span></div></div></div>
+<div class="section" id="amigos"><div class="title-glass"><div class="amigos-title">MEUS AMIGOS</div></div><div class="amigos-collage">
+<div class="amigo-polaroid polaroid-0" onclick="openModal('Amigo 1','Frase!')"><img src="https://xatimg.com/image/PEq5yNtkJRP3.jpg" alt="Amigo 1"><p>Name</p></div>
+<div class="amigo-polaroid polaroid-1" onclick="openModal('Amigo 2','Frase.')"><img src="https://xatimg.com/image/H3nFl0QOK3f7.jpg" alt="Amigo 2"><p>name</p></div>
+</div></div>
+<div class="section" id="galeria"><div class="title-glass"><div class="gallery-title">GALERIA</div></div><div class="gallery-box"><div class="slider">
+<div class="slide active"><img src="https://xatimg.com/image/q3UtxK6jIr20.jpg" alt="Foto 1"></div>
+<div class="slide right"><img src="https://xatimg.com/image/K6IVS49hl2wQ.jpg" alt="Foto 2"></div>
+<div class="slide"><img src="https://xatimg.com/image/q3UtxK6jIr20.jpg" alt="Foto 3"></div>
+</div><div class="nav prev" onclick="prev()">❮</div><div class="nav next" onclick="next()">❯</div></div></div>
+</div>
+</div></div></div></div>
+<div class="footer">By: Tommy</div>
+</div>
+<div class="modal-overlay" id="modal"><div class="modal-contenido"><h3 id="modalNombre"></h3><p id="modalDesc"></p><button onclick="closeModal()">Fechar</button></div></div>
 <script>
-// TRAVAS DE SEGURANÇA E ALERTA
-function showAlert() {
-  const alert = document.getElementById('security-alert');
-  alert.classList.add('show');
-  setTimeout(() => alert.classList.remove('show'), 2000);
-}
-
-document.oncontextmenu = (e) => { e.preventDefault(); showAlert(); };
-document.onkeydown = (e) => {
-  if (e.ctrlKey && (e.key === 'u' || e.key === 'U')) {
-    e.preventDefault();
-    showAlert();
-    return false;
-  }
-};
-document.onselectstart = (e) => { e.preventDefault(); };
-
-// RESTANTE DO CÓDIGO (PLAYER E EFEITOS)
-const songs = [
-  { artist: "Abraham Mateo", title: "BAI LALA", src: "https://www.dropbox.com/scl/fi/gw8940zfvm60ul7malxox/Abraham-Mateo-BAI-LALA.mp3?rlkey=puytwnkxllb6tmz35htfr8tmh&st=ud55ktgf&raw=1" },
-  { artist: "Alex Warren", title: "Ordinary", src: "https://www.dropbox.com/scl/fi/lpcx92wv63wzcm6z56l7q/Alex-Warren-Ordinary.mp3?rlkey=pdxjo778t66ecrja08pfyij6k&st=zb53k17t&raw=1" },          
-  { artist: "Eminem", title: "You dont know", src: "https://www.dropbox.com/scl/fi/4y0lc0fi24e9yavn17psv/Eminem-you-dont-know.mp3.mp3?rlkey=zicb6spgqe3pv0gqnz3xc24zo&st=wy1w0icm&raw=1" },
-  { artist: "Rising to the Night", title: "Sound of Silence", src: "https://www.dropbox.com/scl/fi/2y9zhx5zjsdxg3zljc2f9/sound-of-silence.mp3.mp3?rlkey=88zg0td3loy40uxmcm9rnk1jt&st=qty8093e&raw=1" },
-  { artist: "Desireless", title: "Voyage Voyage", src: "https://www.dropbox.com/scl/fi/cqqhzkv1ll1p09z7qgylp/Desireless-voyage-voyage.mp3.mp3?rlkey=hscvkehw7n7vvgi2im4rwhom7&st=2ldonj76&raw=1" }
+function showAlert(){const alertBox=document.getElementById('security-alert');alertBox.classList.add('show');setTimeout(()=>alertBox.classList.remove('show'),2000)}
+document.addEventListener('contextmenu',e=>{e.preventDefault();showAlert()});
+document.addEventListener('keydown',e=>{if(e.ctrlKey&&e.key.toLowerCase()==='u'){e.preventDefault();showAlert();return false}});
+document.addEventListener('selectstart',e=>e.preventDefault());
+const songs=[
+{artist:"Avicii",title:"Without You (Sound Rush Hardstyle Bootleg)",src:"https://www.dropbox.com/scl/fi/aegixxxxvyy4io0nbkky4/Avicii-Without-You-Sound-Rush-Hardstyle-Bootleg-MP3_128K.mp3?rlkey=cdz4nel7sd6yei8r3b4nm8r58&st=2ldonj76&raw=1"},
+{artist:"Billie Eilish",title:"Bad Guy (Tiesto Remix)",src:"https://www.dropbox.com/scl/fi/5egzcbhoow3h4u0csxp5s/Billie-Eilish-Bad-Guy-Ti-sto-Remix.mp3?rlkey=2p7vsfo6lv8oxmis7iv1nih2f&st=2ldonj76&raw=1"}
 ];
-
-let current = 0;
-let isPlaying = false;
-let isMuted = false;
-const audio = document.getElementById("audio");
-const playBtn = document.getElementById("playBtn");
-const volBtn = document.getElementById("volBtn");
-const artistTxt = document.getElementById("artist");
-const titleTxt = document.getElementById("title");
-
-function loadSong(index) {
-  audio.src = songs[index].src;
-  artistTxt.textContent = songs[index].artist;
-  titleTxt.textContent = songs[index].title;
-  audio.play().then(() => {
-    isPlaying = true;
-    playBtn.textContent = "❚❚";
-  }).catch(e => console.log("Erro som:", e));
-}
-
-document.querySelector(".gold-btn").onclick = () => {
-  document.getElementById("intro").style.opacity = 0;
-  setTimeout(() => {
-    document.getElementById("intro").style.display = "none";
-    document.querySelector(".app").classList.add("show");
-    loadSong(current);
-  }, 1000);
-};
-
-playBtn.onclick = (e) => {
-  e.stopPropagation();
-  if (isPlaying) { audio.pause(); playBtn.textContent = "▶"; }
-  else { audio.play(); playBtn.textContent = "❚❚"; }
-  isPlaying = !isPlaying;
-};
-
-volBtn.onclick = (e) => {
-  e.stopPropagation();
-  isMuted = !isMuted;
-  audio.muted = isMuted;
-  volBtn.textContent = isMuted ? "🔇" : "🔊";
-};
-
-document.getElementById("nextBtn").onclick = (e) => {
-  e.stopPropagation();
-  current = (current + 1) % songs.length;
-  loadSong(current);
-};
-
-audio.onended = () => {
-  current = (current + 1) % songs.length;
-  loadSong(current);
-};
-
-const reproductor = document.getElementById("reproductor");
-reproductor.onmouseenter = () => reproductor.classList.add("expandido");
-reproductor.onmouseleave = () => reproductor.classList.remove("expandido");
-
-const texto = `Sei que você sente falta daquela pessoa que você tirou do seu caminho ou que mesmo ela te tirou. Para lembrar que essa pessoa já não é quem você amou/quis algum dia. Essa pessoa mudou, talvez para melhor ou para pior, por isso a função dela nesta vida já terminou, já chegou ao fim, deixe-a ir, agradeça pelo aprendizado e por mais doloroso que seja, aceite o fim.`;
-let i = 0;
-function typingEffect() {
-  if (i < texto.length) {
-    document.getElementById("typing").textContent += texto.charAt(i++);
-    setTimeout(typingEffect, 35);
-  }
-}
-typingEffect();
-
-function showSection(id, el) {
-  document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
-  document.getElementById(id).classList.add("active");
-  document.querySelectorAll(".menu-btn").forEach(b => b.classList.remove("active"));
-  el.classList.add("active");
-}
-
-function openModal(n, d) {
-  document.getElementById("modalNombre").textContent = n;
-  document.getElementById("modalDesc").textContent = d;
-  document.getElementById("modal").classList.add("active");
-}
-function closeModal() { document.getElementById("modal").classList.remove("active"); }
-
-const slides = document.querySelectorAll('.slide');
-let currentSlide = 0;
-function updateGallery() {
-  slides.forEach((s, idx) => {
-    s.className = 'slide';
-    if (idx === currentSlide) s.classList.add('active');
-    else if (idx === (currentSlide - 1 + slides.length) % slides.length) s.classList.add('left');
-    else if (idx === (currentSlide + 1) % slides.length) s.classList.add('right');
-  });
-}
-function next() { currentSlide = (currentSlide + 1) % slides.length; updateGallery(); }
-function prev() { currentSlide = (currentSlide - 1 + slides.length) % slides.length; updateGallery(); }
-
-const dot = document.querySelector(".cursor-dot");
-document.onmousemove = (e) => {
-  dot.style.left = e.clientX + "px"; 
-  dot.style.top = e.clientY + "px";
-};
-
-document.onclick = (e) => {
-  const s = document.createElement("div");
-  s.className = "star-explosion";
-  s.style.left = e.clientX + "px"; s.style.top = e.clientY + "px";
-  document.body.appendChild(s);
-  setTimeout(() => s.remove(), 600);
-};
-
-const canvas = document.getElementById("stars");
-const ctx = canvas.getContext("2d");
-let w, h;
-function res() { w = canvas.width = window.innerWidth; h = canvas.height = window.innerHeight; }
-window.onresize = res; res();
-const parts = [];
-for(let k=0; k<100; k++) parts.push({ x:Math.random()*w, y:Math.random()*h, s:Math.random()*0.5+0.2 });
-function draw() {
-  ctx.clearRect(0,0,w,h);
-  ctx.fillStyle = "#d7beeb";
-  parts.forEach(p => {
-    ctx.beginPath(); ctx.arc(p.x, p.y, 1, 0, 7); ctx.fill();
-    p.y += p.s; if(p.y > h) p.y = -5;
-  });
-  requestAnimationFrame(draw);
-}
+let current=0,isPlaying=false,isMuted=false;
+const audio=document.getElementById("audio"),playBtn=document.getElementById("playBtn"),volBtn=document.getElementById("volBtn"),artistTxt=document.getElementById("artist"),titleTxt=document.getElementById("title");
+function updatePlayButton(){isPlaying=!audio.paused;playBtn.textContent=isPlaying?"❚❚":"▶"}
+function loadSong(index,autoplay=true){current=(index+songs.length)%songs.length;audio.src=songs[current].src;artistTxt.textContent=songs[current].artist;titleTxt.textContent=songs[current].title;if(autoplay)audio.play().then(updatePlayButton).catch(updatePlayButton)}
+document.querySelector(".gold-btn").addEventListener("click",()=>{const intro=document.getElementById("intro");intro.style.opacity="0";intro.style.visibility="hidden";setTimeout(()=>{intro.style.display="none";document.querySelector(".app").classList.add("show");loadSong(current,true)},900)});
+playBtn.addEventListener("click",e=>{e.stopPropagation();if(audio.paused)audio.play().then(updatePlayButton).catch(updatePlayButton);else audio.pause();});
+audio.addEventListener("play",updatePlayButton);audio.addEventListener("pause",updatePlayButton);
+volBtn.addEventListener("click",e=>{e.stopPropagation();isMuted=!isMuted;audio.muted=isMuted;volBtn.textContent=isMuted?"🔇":"🔊"});
+document.getElementById("nextBtn").addEventListener("click",e=>{e.stopPropagation();loadSong(current+1,true)});
+audio.addEventListener("ended",()=>loadSong(current+1,true));
+const reproductor=document.getElementById("reproductor");reproductor.addEventListener("mouseenter",()=>reproductor.classList.add("expandido"));reproductor.addEventListener("mouseleave",()=>reproductor.classList.remove("expandido"));
+const texto="Sei que você sente falta daquela pessoa que você tirou do seu caminho ou que mesmo ela te tirou. Para lembrar que essa pessoa já não é quem você amou/quis algum dia. Essa pessoa mudou, talvez para melhor ou para pior, por isso a função dela nesta vida já terminou, já chegou ao fim, deixe-a ir, agradeça pelo aprendizado e por mais doloroso que seja, aceite o fim.";
+let typingIndex=0,typingStarted=false;
+function typingEffect(){if(typingStarted)return;typingStarted=true;const target=document.getElementById("typing");function type(){if(typingIndex<texto.length){target.textContent+=texto.charAt(typingIndex++);setTimeout(type,35)}}type()}
+function showSection(id,el){document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));document.getElementById(id).classList.add("active");document.querySelectorAll(".menu-btn").forEach(b=>b.classList.remove("active"));el.classList.add("active");if(id==="sobremi")typingEffect();if(id==="galeria")updateGallery()}
+function openModal(n,d){document.getElementById("modalNombre").textContent=n;document.getElementById("modalDesc").textContent=d;document.getElementById("modal").classList.add("active")}
+function closeModal(){document.getElementById("modal").classList.remove("active")}
+const slides=document.querySelectorAll(".slide");let currentSlide=0;
+function updateGallery(){slides.forEach((s,idx)=>{s.className="slide";if(idx===currentSlide)s.classList.add("active");else if(idx===(currentSlide-1+slides.length)%slides.length)s.classList.add("left");else if(idx===(currentSlide+1)%slides.length)s.classList.add("right")})}
+function next(){currentSlide=(currentSlide+1)%slides.length;updateGallery()}
+function prev(){currentSlide=(currentSlide-1+slides.length)%slides.length;updateGallery()}
+const dot=document.querySelector(".cursor-dot");
+document.addEventListener("mousemove",e=>{dot.style.left=e.clientX+"px";dot.style.top=e.clientY+"px"},{passive:true});
+document.addEventListener("click",e=>{if(e.target.closest("button,.menu-btn,.nav,.amigo-polaroid,.gold-btn")){const s=document.createElement("div");s.className="star-explosion";s.style.left=e.clientX+"px";s.style.top=e.clientY+"px";document.body.appendChild(s);setTimeout(()=>s.remove(),600)}});
+const canvas=document.getElementById("stars"),ctx=canvas.getContext("2d");let w,h;
+function res(){w=canvas.width=window.innerWidth;h=canvas.height=window.innerHeight}
+window.addEventListener("resize",res);res();
+const parts=Array.from({length:75},()=>({x:Math.random()*w,y:Math.random()*h,s:Math.random()*.45+.15}));
+function draw(){ctx.clearRect(0,0,w,h);ctx.fillStyle="#d7beeb";parts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,1,0,Math.PI*2);ctx.fill();p.y+=p.s;if(p.y>h)p.y=-5});requestAnimationFrame(draw)}
 draw();
+updateGallery();
 </script>
 </body>
 </html>
